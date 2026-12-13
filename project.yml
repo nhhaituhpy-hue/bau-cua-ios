@@ -1,0 +1,46 @@
+name: BauCua
+options:
+  bundleIdPrefix: com.baucua
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: vi
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  BauCua:
+    type: application
+    platform: iOS
+    sources:
+      - path: BauCua
+        excludes:
+          - "**/*.md"
+          - "Resources/Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baucua.game
+        PRODUCT_NAME: BauCua
+        INFOPLIST_FILE: BauCua/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets:
+        - BauCuaTests
+  BauCuaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BauCuaTests
+    dependencies:
+      - target: BauCua
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baucua.game.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
