@@ -140,14 +140,14 @@ struct MainMenuView: View {
                                 SoundManager.shared.play(.uiTap, volume: 0.6)
                                 HapticManager.shared.tap()
                             } label: {
-                                Image(systemName: settings.musicEnabled ? "wind" : "speaker.slash.fill")
+                                Image(systemName: settings.musicEnabled ? "music.note" : "speaker.slash.fill")
                                     .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(settings.musicEnabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.5))
                                     .frame(width: 44)
                                     .padding(.vertical, isCompactHeight ? 10 : 12)
                             }
                             .buttonStyle(FolkActionButtonStyle(variant: .secondaryWood))
-                            .accessibilityLabel(settings.musicEnabled ? "Tắt tiếng gió & suối" : "Bật tiếng gió & suối")
+                            .accessibilityLabel(settings.musicEnabled ? "Tắt nhạc sáo trúc" : "Bật nhạc sáo trúc")
                         }
 
                         // Ghi chú văn hóa dân gian thuần giải trí (an toàn gia đình 4+)
@@ -155,7 +155,7 @@ struct MainMenuView: View {
                             Image(systemName: "leaf.fill")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(FolkTheme.warmGold)
-                            Text("Gió vi vu & suối róc rách • Thuần dân gian • Không đặt cược")
+                            Text("Sáo trúc không lời dịu êm • Thuần dân gian • Không đặt cược")
                                 .font(.system(size: 10.5, weight: .semibold))
                                 .foregroundStyle(FolkTheme.parchment.opacity(0.84))
                                 .lineLimit(1)

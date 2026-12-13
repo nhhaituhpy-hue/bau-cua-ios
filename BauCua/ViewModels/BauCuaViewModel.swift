@@ -49,15 +49,15 @@ final class BauCuaViewModel: ObservableObject {
     var statusBannerText: String {
         switch phase {
         case .openInitial:
-            return "Bát đang mở • Nhấn Đậy Nắp để chuẩn bị xáo bát"
+            return "Bát đang mở • Chạm Đậy Nắp trên bát để bắt đầu"
         case .closed:
             return settings.shakeDeviceEnabled
-                ? "Đã đậy nắp • Nhấn Xáo Bát hoặc lắc nhẹ máy!"
-                : "Đã đậy nắp • Nhấn Xáo Ngẫu Nhiên để lắc xúc xắc"
+                ? "Đã đậy nắp • Chạm Xóc Bát hoặc lắc nhẹ máy!"
+                : "Đã đậy nắp • Chạm Xóc Bát để lắc xúc xắc"
         case .shaking:
-            return "Đang xáo bát rộn ràng trên chiếu cói..."
+            return "Đang xóc bát rộn ràng trên chiếu cói..."
         case .shaken:
-            return "Đã xáo xong • Nhấn Mở Nắp hoặc kéo bát ra để xem!"
+            return "Đã xóc xong • Chạm Mở Nắp hoặc kéo bát để nặn!"
         case .revealed:
             switch currentRoll.tier {
             case .tripleMatch(let m):

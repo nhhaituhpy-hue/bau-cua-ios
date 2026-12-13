@@ -8,15 +8,22 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Âm thanh Thiên nhiên & Hò reo") {
-                    Toggle("Tiếng gió thổi vi vu & suối chảy róc rách", isOn: $settings.musicEnabled)
+                Section("Nhạc Sáo Trúc & Âm Thanh Hò Reo") {
+                    Toggle("Nhạc sáo trúc không lời (đổi giai điệu ngẫu nhiên)", isOn: $settings.musicEnabled)
                     if settings.musicEnabled {
-                        Picker("Âm lượng âm thanh nền", selection: $settings.musicVolume) {
+                        Picker("Âm lượng sáo trúc", selection: $settings.musicVolume) {
                             ForEach(MusicVolumeLevel.allCases) { level in
                                 Text(level.displayName).tag(level)
                             }
                         }
                         .pickerStyle(.segmented)
+
+                        Button {
+                            SoundManager.shared.play(.uiTap, volume: 0.6)
+                            SoundManager.shared.playNextRandomMelody()
+                        } label: {
+                            Label("Đổi sang giai điệu sáo trúc khác", systemImage: "shuffle")
+                        }
                     }
                     Toggle("Hiệu ứng bát sứ, xúc xắc & vỗ tay", isOn: $settings.soundEnabled)
                     Toggle("Lồng tiếng hò reo khi ra 2 mặt / 3 mặt giống nhau", isOn: $settings.voiceEnabled)

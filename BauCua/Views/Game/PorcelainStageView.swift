@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Sân khấu trung tâm trên chiếu cói: Đĩa sứ Bát Tràng cổ điển, 3 viên xúc xắc gỗ tranh Đông Hồ
-/// và Nắp bát sứ có thể đậy, xáo rung chân thực và kéo tay "nặn bát" để mở nắp!
+/// Sân khấu trung tâm trên chiếu cói:
+/// - Đĩa sứ Bát Tràng đặt cân đối chính giữa chiếu với 3 mặt xúc xắc tranh Đông Hồ gọn đẹp, tách bạch không đè nhau.
+/// - Các thao tác Đậy Nắp • Xóc Bát • Mở Nắp (và Xóc lại) gắn trực tiếp chuyên nghiệp ngay trên nắp bát sứ,
+///   vẫn giữ trọn vẹn thao tác kéo tay "nặn bát" mượt mà!
 struct PorcelainStageView: View {
     @ObservedObject var viewModel: BauCuaViewModel
     let stageSize: CGFloat
@@ -9,8 +11,8 @@ struct PorcelainStageView: View {
     @State private var pulseReady = false
 
     var body: some View {
-        let plateDiameter = stageSize * 0.84
-        let dieSize = plateDiameter * 0.215
+        let plateDiameter = stageSize * 0.86
+        let dieSize = plateDiameter * 0.228
         let bowlDiameter = plateDiameter * 0.80
 
         ZStack {
@@ -38,7 +40,7 @@ struct PorcelainStageView: View {
                 // Đĩa sứ Bát Tràng
                 AntiquePorcelainPlate(diameter: plateDiameter)
 
-                // 3 viên xúc xắc gỗ tranh Đông Hồ đặt tự nhiên trong lòng đĩa
+                // 3 viên xúc xắc gỗ tranh Đông Hồ thu gọn vừa mắt & tách bạch hoàn toàn
                 ForEach(0..<3, id: \.self) { index in
                     let mascot = viewModel.currentRoll.faces[index]
                     let placement = viewModel.currentRoll.placements[index]
@@ -55,7 +57,6 @@ struct PorcelainStageView: View {
                         x: placement.normalizedOffsetX * (plateDiameter * 0.435),
                         y: placement.normalizedOffsetY * (plateDiameter * 0.435)
                     )
-                    // Ẩn nhẹ xúc xắc trong lúc đang xáo để tránh lộ mặt trước khi mở
                     .opacity(viewModel.phase == .shaking ? 0.0 : 1.0)
                 }
 
@@ -69,20 +70,20 @@ struct PorcelainStageView: View {
                         .allowsHitTesting(false)
                 }
 
-                // Nắp bát sứ Bát Tràng úp/mở + tương tác chạm & kéo "nặn bát"
+                // Nắp bát sứ Bát Tràng tích hợp trực tiếp nút Đậy Nắp / Xóc Bát / Mở Nắp + kéo nặn bát!
                 CeramicBowlLidView(
                     diameter: bowlDiameter,
-                    isCovering: viewModel.phase.isLidCoveringPlate,
-                    isShakenReady: viewModel.phase == .shaken
+                    phase: viewModel.phase,
+                    pulseReady: pulseReady,
+                    onCloseLid: { viewModel.closeLid() },
+                    onShakeBowl: { viewModel.shakeBowl() },
+                    onOpenLid: { viewModel.openLid() }
                 )
-                .scaleEffect(viewModel.phase.isLidCoveringPlate ? 1.0 : 0.72)
-                .rotationEffect(.degrees(viewModel.phase.isLidCoveringPlate ? 0 : -14))
+                .scaleEffect(viewModel.phase.isLidCoveringPlate ? 1.0 : 0.74)
+                .rotationEffect(.degrees(viewModel.phase.isLidCoveringPlate ? 0 : -12))
                 .offset(lidBaseOffset(plateDiameter: plateDiameter))
                 .offset(viewModel.phase.isLidCoveringPlate ? viewModel.lidDragOffset : .zero)
                 .gesture(lidInteractionGesture)
-                .onTapGesture {
-                    handleLidTap()
-                }
             }
             .offset(viewModel.shakeOffset)
             .rotationEffect(.degrees(viewModel.shakeAngleDegrees))
@@ -119,26 +120,13 @@ struct PorcelainStageView: View {
         return CGSize(width: -plateDiameter * 0.86, height: -plateDiameter * 0.04)
     }
 
-    private func handleLidTap() {
-        switch viewModel.phase {
-        case .openInitial, .revealed:
-            viewModel.closeLid()
-        case .closed:
-            viewModel.shakeBowl()
-        case .shaken:
-            viewModel.openLid()
-        case .shaking:
-            break
-        }
-    }
-
-    /// Hỗ trợ kéo nhẹ nắp bát ("nặn bát") khi bát đang đậy/đã xáo để tự tay mở nắp!
+    /// Kéo tay trực tiếp lên nắp bát ("nặn bát") khi nắp đang úp để tự tay mở bát mượt mà!
     private var lidInteractionGesture: some Gesture {
-        DragGesture(minimumDistance: 12)
+        DragGesture(minimumDistance: 14)
             .onChanged { value in
                 guard viewModel.phase.canOpenLid else { return }
-                let clampedX = max(-110, min(110, value.translation.width))
-                let clampedY = max(-110, min(110, value.translation.height))
+                let clampedX = max(-120, min(120, value.translation.width))
+                let clampedY = max(-120, min(120, value.translation.height))
                 viewModel.lidDragOffset = CGSize(width: clampedX, height: clampedY)
             }
             .onEnded { value in
@@ -149,7 +137,7 @@ struct PorcelainStageView: View {
                     return
                 }
                 let dist = hypot(value.translation.width, value.translation.height)
-                if dist >= 56 {
+                if dist >= 54 {
                     viewModel.openLid()
                 } else {
                     withAnimation(.spring(response: 0.32, dampingFraction: 0.75)) {
@@ -167,14 +155,12 @@ private struct AntiquePorcelainPlate: View {
 
     var body: some View {
         ZStack {
-            // Bóng đổ êm dưới lòng đĩa lên chiếu cói
             Circle()
                 .fill(Color.black.opacity(0.42))
                 .frame(width: diameter * 1.03, height: diameter * 1.03)
                 .blur(radius: 14)
                 .offset(x: 4, y: 12)
 
-            // Vành ngoài đĩa sứ men ngà
             Circle()
                 .fill(
                     RadialGradient(
@@ -194,7 +180,6 @@ private struct AntiquePorcelainPlate: View {
                         .strokeBorder(FolkTheme.porcelainBlue.opacity(0.65), lineWidth: 2.2)
                 )
 
-            // Vòng hoa văn lam cổ Bát Tràng chạy quanh vành đĩa
             Circle()
                 .strokeBorder(
                     FolkTheme.porcelainBlue.opacity(0.36),
@@ -206,7 +191,6 @@ private struct AntiquePorcelainPlate: View {
                 .strokeBorder(FolkTheme.porcelainBlue.opacity(0.55), lineWidth: 1.4)
                 .frame(width: diameter * 0.84, height: diameter * 0.84)
 
-            // Lòng đĩa trũng nhẹ hứng ánh sáng sân đình
             Circle()
                 .fill(
                     RadialGradient(
@@ -226,19 +210,23 @@ private struct AntiquePorcelainPlate: View {
                         .strokeBorder(Color.black.opacity(0.10), lineWidth: 2)
                 )
 
-            // Họa tiết đài sen mờ cổ điển giữa lòng đĩa
             LotusMedallionWatermark(diameter: diameter * 0.46)
-                .opacity(0.18)
+                .opacity(0.16)
         }
     }
 }
 
-// MARK: - Nắp bát sứ Bát Tràng úp ngược
+// MARK: - Nắp bát sứ Bát Tràng tích hợp thẳng nút thao tác Đậy Nắp / Xóc Bát / Mở Nắp
 
 private struct CeramicBowlLidView: View {
     let diameter: CGFloat
-    let isCovering: Bool
-    let isShakenReady: Bool
+    let phase: BowlPhase
+    let pulseReady: Bool
+    let onCloseLid: () -> Void
+    let onShakeBowl: () -> Void
+    let onOpenLid: () -> Void
+
+    private var isCovering: Bool { phase.isLidCoveringPlate }
 
     var body: some View {
         ZStack {
@@ -249,7 +237,7 @@ private struct CeramicBowlLidView: View {
                 .blur(radius: isCovering ? 13 : 9)
                 .offset(x: isCovering ? 6 : 4, y: isCovering ? 13 : 8)
 
-            // Thân bát men rạn ngà lam Bát Tràng nhìn từ trên xuống (khối vòm 3D)
+            // Thân bát men rạn ngà lam Bát Tràng nhìn từ trên xuống
             Circle()
                 .fill(
                     RadialGradient(
@@ -282,7 +270,7 @@ private struct CeramicBowlLidView: View {
                 .strokeBorder(FolkTheme.porcelainBlue.opacity(0.62), lineWidth: 1.5)
                 .frame(width: diameter * 0.75, height: diameter * 0.75)
 
-            // Trôn bát (đế bát úp ngược) tạo điểm cầm chắc tay để nhấc/kéo nắp
+            // Trôn bát (đế bát úp ngược)
             Circle()
                 .fill(
                     RadialGradient(
@@ -311,13 +299,13 @@ private struct CeramicBowlLidView: View {
 
             // Hoa sen xanh giữa trôn bát
             LotusMedallionWatermark(diameter: diameter * 0.30)
-                .opacity(0.65)
+                .opacity(0.55)
 
             // Ánh men bóng nhẹ (ceramic specular glaze)
             Ellipse()
                 .fill(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.42), Color.white.opacity(0.0)],
+                        colors: [Color.white.opacity(0.40), Color.white.opacity(0.0)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -325,29 +313,126 @@ private struct CeramicBowlLidView: View {
                 .frame(width: diameter * 0.44, height: diameter * 0.22)
                 .rotationEffect(.degrees(-32))
                 .offset(x: -diameter * 0.17, y: -diameter * 0.21)
+                .allowsHitTesting(false)
 
-            // Nhãn nhỏ tinh tế trên nắp khi đã xáo xong để người chơi biết có thể kéo hoặc chạm mở
-            if isShakenReady && isCovering {
-                Text("KÉO / MỞ")
-                    .font(.system(size: max(9, diameter * 0.068), weight: .black, design: .serif))
-                    .tracking(1.0)
-                    .foregroundStyle(FolkTheme.brightGold)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(
-                        Capsule()
-                            .fill(FolkTheme.lacquerRed.opacity(0.92))
-                            .overlay(Capsule().strokeBorder(FolkTheme.brightGold, lineWidth: 1.1))
-                    )
-                    .shadow(color: Color.black.opacity(0.45), radius: 4, y: 2)
-                    .offset(y: diameter * 0.29)
+            // Nút chức năng chuyên nghiệp gắn thẳng lên mặt bát theo đúng ngữ cảnh!
+            bowlOverlayControls
+        }
+        .contentShape(Circle())
+        .onTapGesture {
+            switch phase {
+            case .openInitial, .revealed:
+                onCloseLid()
+            case .closed:
+                onShakeBowl()
+            case .shaken:
+                onOpenLid()
+            case .shaking:
+                break
             }
         }
-        .accessibilityLabel(isCovering ? "Nắp bát sứ Bầu Cua" : "Bát sứ đang mở")
+        .accessibilityLabel(isCovering ? "Nắp bát sứ Bầu Cua" : "Bát sứ đang mở — chạm để đậy nắp")
+    }
+
+    @ViewBuilder
+    private var bowlOverlayControls: some View {
+        let titleSize = max(11, min(16, diameter * 0.088))
+        let subSize = max(8.5, min(11.5, diameter * 0.056))
+
+        switch phase {
+        case .openInitial, .revealed:
+            // Bát đang mở bên cạnh đĩa -> Nút ĐẬY NẮP nổi bật ngay chính giữa bát
+            Button(action: onCloseLid) {
+                HStack(spacing: 6) {
+                    Image(systemName: "tray.and.arrow.down.fill")
+                        .font(.system(size: titleSize, weight: .bold))
+                    Text("ĐẬY NẮP")
+                        .font(.system(size: titleSize, weight: .black, design: .serif))
+                        .tracking(0.8)
+                }
+                .foregroundStyle(FolkTheme.brightGold)
+                .padding(.horizontal, max(12, diameter * 0.09))
+                .padding(.vertical, max(8, diameter * 0.052))
+            }
+            .buttonStyle(FolkActionButtonStyle(variant: .primaryRed))
+            .scaleEffect(pulseReady ? 1.04 : 0.99)
+            .shadow(color: Color.black.opacity(0.45), radius: 8, y: 4)
+
+        case .closed:
+            // Bát đã đậy lên đĩa -> Nút XÓC BÁT ngay chính giữa bát (+ có thể kéo bát để mở)
+            VStack(spacing: 6) {
+                Button(action: onShakeBowl) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "dice.fill")
+                            .font(.system(size: titleSize + 1, weight: .bold))
+                        Text("XÓC BÁT")
+                            .font(.system(size: titleSize + 1, weight: .black, design: .serif))
+                            .tracking(0.8)
+                    }
+                    .foregroundStyle(FolkTheme.brightGold)
+                    .padding(.horizontal, max(14, diameter * 0.10))
+                    .padding(.vertical, max(9, diameter * 0.058))
+                }
+                .buttonStyle(FolkActionButtonStyle(variant: .primaryRed))
+                .scaleEffect(pulseReady ? 1.04 : 0.99)
+                .shadow(color: Color.black.opacity(0.45), radius: 8, y: 4)
+
+                Text("Nhấn hoặc lắc máy")
+                    .font(.system(size: subSize, weight: .bold))
+                    .foregroundStyle(FolkTheme.parchment)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(FolkTheme.darkWood.opacity(0.76)))
+                    .allowsHitTesting(false)
+            }
+
+        case .shaking:
+            // Đang xáo sôi nổi — giữ mặt bát sứ thoáng sạch tự nhiên
+            EmptyView()
+
+        case .shaken:
+            // Đã xáo xong -> Nút MỞ NẮP (xanh ngọc viền vàng) ngay chính giữa + nút Xóc lại gọn ở mép dưới bát!
+            VStack(spacing: max(6, diameter * 0.045)) {
+                Button(action: onOpenLid) {
+                    VStack(spacing: 1.5) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: titleSize + 1, weight: .bold))
+                            Text("MỞ NẮP")
+                                .font(.system(size: titleSize + 1, weight: .black, design: .serif))
+                                .tracking(0.8)
+                        }
+                        Text("hoặc kéo bát để nặn")
+                            .font(.system(size: max(8, subSize - 0.5), weight: .semibold))
+                            .foregroundStyle(FolkTheme.parchment.opacity(0.92))
+                    }
+                    .foregroundStyle(FolkTheme.brightGold)
+                    .padding(.horizontal, max(14, diameter * 0.10))
+                    .padding(.vertical, max(8, diameter * 0.048))
+                }
+                .buttonStyle(FolkActionButtonStyle(variant: .jadeAccent))
+                .scaleEffect(pulseReady ? 1.035 : 0.99)
+                .shadow(color: Color.black.opacity(0.45), radius: 8, y: 4)
+
+                Button(action: onShakeBowl) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "dice.fill")
+                            .font(.system(size: max(9, subSize), weight: .bold))
+                        Text("Xóc lại")
+                            .font(.system(size: max(9.5, subSize + 0.5), weight: .bold, design: .serif))
+                    }
+                    .foregroundStyle(FolkTheme.parchment)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                }
+                .buttonStyle(FolkActionButtonStyle(variant: .subtlePill))
+            }
+            .offset(y: diameter * 0.05)
+        }
     }
 }
 
-// MARK: - Viên xúc xắc gỗ tranh Đông Hồ
+// MARK: - Viên xúc xắc gỗ tranh Đông Hồ (thuần hình ảnh sắc nét, không chữ chú thích)
 
 private struct FolkDieView: View {
     let mascot: Mascot
@@ -359,7 +444,6 @@ private struct FolkDieView: View {
         let corner = size * 0.20
 
         ZStack {
-            // Hào quang nổi bật nếu viên xúc xắc nằm trong cặp 2 mặt / bộ 3 mặt giống nhau
             if isMatchedHighlight {
                 RoundedRectangle(cornerRadius: corner + 3, style: .continuous)
                     .fill(
@@ -371,14 +455,12 @@ private struct FolkDieView: View {
                     .blur(radius: 5)
             }
 
-            // Bóng khối 3D của viên xúc xắc gỗ trên đĩa sứ
             RoundedRectangle(cornerRadius: corner, style: .continuous)
                 .fill(Color.black.opacity(0.38))
                 .frame(width: size, height: size)
-                .offset(x: 2.5, y: 5)
+                .offset(x: 2.5, y: 4.5)
                 .blur(radius: 4)
 
-            // Khối viền gỗ gụ sơn mài
             RoundedRectangle(cornerRadius: corner, style: .continuous)
                 .fill(
                     LinearGradient(
@@ -400,7 +482,6 @@ private struct FolkDieView: View {
                         )
                 )
 
-            // Mặt tranh Đông Hồ giấy dó thuần khiết (lược bỏ chữ chú thích để hình linh vật sắc nét & gọn đẹp)
             Image(mascot.assetName)
                 .resizable()
                 .scaledToFill()
@@ -413,7 +494,7 @@ private struct FolkDieView: View {
     }
 }
 
-// MARK: - Họa tiết đài sen lam Bát Tràng (vector mượt trên mọi kích thước)
+// MARK: - Họa tiết đài sen lam Bát Tràng
 
 private struct LotusMedallionWatermark: View {
     let diameter: CGFloat

@@ -14,7 +14,10 @@
 		97D0BB150624E8C030A87C1C /* Mascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0496B3BDE2F3FC085C3109B3 /* Mascot.swift */; };
 		716CE9D4B3506757202FBE7C /* RollResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C9B2F643827FBE4BC81C02 /* RollResult.swift */; };
 		71BE69DD904DEDE3FF39CD5D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 708637C3C97397768261848A /* Assets.xcassets */; };
-		DF13FB255D0BCAA1DA81234D /* bgm_nature.wav in Resources */ = {isa = PBXBuildFile; fileRef = 504777D3D03161505A53A045 /* bgm_nature.wav */; };
+		DF75DCB39A9CF5573890EF80 /* bgm_flute_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B4045F322E321E28F33FADCF /* bgm_flute_1.wav */; };
+		0A87F2C205325E91ED206FBA /* bgm_flute_2.wav in Resources */ = {isa = PBXBuildFile; fileRef = 496DA9BB2238D6B4CA966673 /* bgm_flute_2.wav */; };
+		B4839B0D04ADC0AF1A44F557 /* bgm_flute_3.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8DD43860E7009D1312D20586 /* bgm_flute_3.wav */; };
+		CEEC0B8B1C6B7C7D3EE765A4 /* bgm_flute_4.wav in Resources */ = {isa = PBXBuildFile; fileRef = D9B0A9114DCABA2806013916 /* bgm_flute_4.wav */; };
 		FF3C5EC730A212D31E3629A7 /* bowl_shake.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */; };
 		27BDB4E2620F279D384AE7AD /* cheer_double.wav in Resources */ = {isa = PBXBuildFile; fileRef = EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */; };
 		C33E0321B024492156FF7FEB /* cheer_triple.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */; };
@@ -62,7 +65,10 @@
 		0496B3BDE2F3FC085C3109B3 /* Mascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mascot.swift"; sourceTree = "<group>"; };
 		B0C9B2F643827FBE4BC81C02 /* RollResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RollResult.swift"; sourceTree = "<group>"; };
 		708637C3C97397768261848A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
-		504777D3D03161505A53A045 /* bgm_nature.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_nature.wav"; sourceTree = "<group>"; };
+		B4045F322E321E28F33FADCF /* bgm_flute_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_flute_1.wav"; sourceTree = "<group>"; };
+		496DA9BB2238D6B4CA966673 /* bgm_flute_2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_flute_2.wav"; sourceTree = "<group>"; };
+		8DD43860E7009D1312D20586 /* bgm_flute_3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_flute_3.wav"; sourceTree = "<group>"; };
+		D9B0A9114DCABA2806013916 /* bgm_flute_4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_flute_4.wav"; sourceTree = "<group>"; };
 		2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bowl_shake.wav"; sourceTree = "<group>"; };
 		EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "cheer_double.wav"; sourceTree = "<group>"; };
 		6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "cheer_triple.wav"; sourceTree = "<group>"; };
@@ -170,7 +176,10 @@
 		8113BD7EA28C4406B304887D /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
-				504777D3D03161505A53A045 /* bgm_nature.wav */,
+				B4045F322E321E28F33FADCF /* bgm_flute_1.wav */,
+				496DA9BB2238D6B4CA966673 /* bgm_flute_2.wav */,
+				8DD43860E7009D1312D20586 /* bgm_flute_3.wav */,
+				D9B0A9114DCABA2806013916 /* bgm_flute_4.wav */,
 				2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */,
 				EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */,
 				6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */,
@@ -368,7 +377,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				71BE69DD904DEDE3FF39CD5D /* Assets.xcassets */,
-				DF13FB255D0BCAA1DA81234D /* bgm_nature.wav */,
+				DF75DCB39A9CF5573890EF80 /* bgm_flute_1.wav */,
+				0A87F2C205325E91ED206FBA /* bgm_flute_2.wav */,
+				B4839B0D04ADC0AF1A44F557 /* bgm_flute_3.wav */,
+				CEEC0B8B1C6B7C7D3EE765A4 /* bgm_flute_4.wav */,
 				FF3C5EC730A212D31E3629A7 /* bowl_shake.wav */,
 				27BDB4E2620F279D384AE7AD /* cheer_double.wav */,
 				C33E0321B024492156FF7FEB /* cheer_triple.wav */,

@@ -1,7 +1,7 @@
 import AVFoundation
 import Foundation
 
-/// Mức âm lượng âm thanh thiên nhiên nền sân đình (gió thổi vi vu & suối chảy róc rách).
+/// Mức âm lượng nhạc nền sáo trúc không lời.
 enum MusicVolumeLevel: String, Codable, CaseIterable, Identifiable, Sendable {
     case low
     case medium
@@ -19,9 +19,9 @@ enum MusicVolumeLevel: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var gain: Float {
         switch self {
-        case .low: return 0.24
-        case .medium: return 0.42
-        case .high: return 0.64
+        case .low: return 0.16
+        case .medium: return 0.28
+        case .high: return 0.44
         }
     }
 }
@@ -29,9 +29,10 @@ enum MusicVolumeLevel: String, Codable, CaseIterable, Identifiable, Sendable {
 /// Quản lý toàn bộ 3 kênh âm thanh độc lập trên hàng đợi riêng (`com.baucua.audio`)
 /// đảm bảo 0ms giật khung hình trên iPhone & iPad:
 /// 1. SFX: Tiếng đậy nắp bát sứ, xáo xúc xắc gỗ, mở nắp, chuông kết quả thường & vỗ tay chúc mừng.
-/// 2. BGM: Tiếng gió thổi vi vu & suối chảy róc rách lặp vòng mượt mà, tự hạ nhỏ khi có lồng tiếng & dừng khi ẩn app.
-/// 3. Voice: Chỉ phát lồng tiếng hò reo rõ ràng (1 giọng sạch, không chồng chéo) khi ra 2 mặt hoặc 3 mặt giống nhau!
-final class SoundManager: @unchecked Sendable {
+/// 2. BGM: 4 bản hòa tấu sáo trúc không lời nhẹ nhàng, tự động chọn ngẫu nhiên giai điệu khác nhau
+///    mỗi khi hết bài (không lặp lại cùng 1 bản liên tiếp), có thể bật/tắt bất cứ lúc nào.
+/// 3. Voice: Chỉ phát 1 giọng lồng tiếng chúc mừng rõ ràng (không chồng giọng) khi ra 2 mặt hoặc 3 mặt giống nhau!
+final class SoundManager: NSObject, AVAudioPlayerDelegate, @unchecked Sendable {
     static let shared = SoundManager()
 
     enum SoundEffect: String, CaseIterable {
@@ -56,6 +57,13 @@ final class SoundManager: @unchecked Sendable {
         }
     }
 
+    private let fluteTrackNames = [
+        "bgm_flute_1",
+        "bgm_flute_2",
+        "bgm_flute_3",
+        "bgm_flute_4"
+    ]
+
     private let audioQueue = DispatchQueue(label: "com.baucua.audio", qos: .userInteractive)
 
     private var _isEnabled: Bool = true
@@ -76,7 +84,7 @@ final class SoundManager: @unchecked Sendable {
                 guard let self else { return }
                 self._isMusicEnabled = newValue
                 if newValue && self._isAppActive {
-                    self.startBGMInternal()
+                    self.startOrResumeBGMInternal()
                 } else {
                     self.bgmPlayer?.pause()
                 }
@@ -113,18 +121,22 @@ final class SoundManager: @unchecked Sendable {
     private var playerPools: [SoundEffect: [AVAudioPlayer]] = [:]
     private var poolIndices: [SoundEffect: Int] = [:]
 
+    private var availableFluteURLs: [(name: String, url: URL)] = []
+    private var currentFluteTrackName: String?
     private var bgmPlayer: AVAudioPlayer?
+
     private var voicePlayers: [String: AVAudioPlayer] = [:]
     private var activeVoicePlayer: AVAudioPlayer?
     private var pendingVoiceWorkItem: DispatchWorkItem?
     private var duckRestoreWorkItem: DispatchWorkItem?
     private var voiceVariantCursor: [VoiceEvent: Int] = [:]
 
-    private init() {
+    private override init() {
+        super.init()
         audioQueue.async { [weak self] in
             self?.configureAudioSession()
             self?.preloadSounds()
-            self?.preloadBGM()
+            self?.discoverFluteTracks()
             self?.preloadVoices()
         }
     }
@@ -163,17 +175,18 @@ final class SoundManager: @unchecked Sendable {
         }
     }
 
-    private func preloadBGM() {
-        let url = Bundle.main.url(forResource: "bgm_nature", withExtension: "mp3")
-            ?? Bundle.main.url(forResource: "bgm_nature", withExtension: "m4a")
-            ?? Bundle.main.url(forResource: "bgm_nature", withExtension: "wav")
-        guard let url, let player = try? AVAudioPlayer(contentsOf: url) else { return }
-        player.numberOfLoops = -1
-        player.volume = _musicVolume.gain
-        player.prepareToPlay()
-        bgmPlayer = player
+    private func discoverFluteTracks() {
+        availableFluteURLs = fluteTrackNames.compactMap { name in
+            guard let url = Bundle.main.url(forResource: name, withExtension: "m4a")
+                ?? Bundle.main.url(forResource: name, withExtension: "mp3")
+                ?? Bundle.main.url(forResource: name, withExtension: "wav") else {
+                return nil
+            }
+            return (name: name, url: url)
+        }
+
         if _isMusicEnabled && _isAppActive {
-            player.play()
+            playNextRandomFluteTrackInternal()
         }
     }
 
@@ -192,7 +205,7 @@ final class SoundManager: @unchecked Sendable {
         }
     }
 
-    // MARK: - BGM Lifecycle & Ducking
+    // MARK: - Random Bamboo Flute BGM Lifecycle & Ducking
 
     func handleAppSceneActive(_ active: Bool) {
         audioQueue.async { [weak self] in
@@ -200,7 +213,7 @@ final class SoundManager: @unchecked Sendable {
             self._isAppActive = active
             if active {
                 if self._isMusicEnabled {
-                    self.startBGMInternal()
+                    self.startOrResumeBGMInternal()
                 }
             } else {
                 self.bgmPlayer?.pause()
@@ -209,11 +222,56 @@ final class SoundManager: @unchecked Sendable {
         }
     }
 
-    private func startBGMInternal() {
-        guard let player = bgmPlayer else { return }
-        if !player.isPlaying {
-            player.volume = _musicVolume.gain
+    /// Chuyển ngay sang một giai điệu sáo trúc ngẫu nhiên khác.
+    func playNextRandomMelody() {
+        audioQueue.async { [weak self] in
+            guard let self, self._isMusicEnabled, self._isAppActive else { return }
+            self.playNextRandomFluteTrackInternal()
+        }
+    }
+
+    private func startOrResumeBGMInternal() {
+        if let player = bgmPlayer {
+            if !player.isPlaying {
+                player.volume = _musicVolume.gain
+                player.play()
+            }
+        } else {
+            playNextRandomFluteTrackInternal()
+        }
+    }
+
+    private func playNextRandomFluteTrackInternal() {
+        guard !availableFluteURLs.isEmpty else { return }
+
+        let pool = availableFluteURLs.count > 1
+            ? availableFluteURLs.filter { $0.name != currentFluteTrackName }
+            : availableFluteURLs
+        guard let nextTrack = pool.randomElement() else { return }
+
+        currentFluteTrackName = nextTrack.name
+        bgmPlayer?.stop()
+
+        guard let player = try? AVAudioPlayer(contentsOf: nextTrack.url) else { return }
+        player.delegate = self
+        player.numberOfLoops = 0 // Chơi trọn 1 bản rồi tự đổi ngẫu nhiên sang giai điệu khác!
+        player.volume = 0.0
+        player.prepareToPlay()
+        bgmPlayer = player
+
+        if _isMusicEnabled && _isAppActive {
             player.play()
+            let targetGain = (duckRestoreWorkItem != nil) ? max(0.05, _musicVolume.gain * 0.25) : _musicVolume.gain
+            player.setVolume(targetGain, fadeDuration: 0.65)
+        }
+    }
+
+    // AVAudioPlayerDelegate — Tự động chuyển ngẫu nhiên sang giai điệu sáo trúc khác khi hết bài
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        audioQueue.async { [weak self] in
+            guard let self, player === self.bgmPlayer else { return }
+            guard self._isMusicEnabled && self._isAppActive else { return }
+            self.playNextRandomFluteTrackInternal()
         }
     }
 
@@ -221,7 +279,7 @@ final class SoundManager: @unchecked Sendable {
         guard _isMusicEnabled, let player = bgmPlayer, player.isPlaying else { return }
         duckRestoreWorkItem?.cancel()
 
-        let duckedGain = max(0.06, _musicVolume.gain * 0.25)
+        let duckedGain = max(0.05, _musicVolume.gain * 0.25)
         player.setVolume(duckedGain, fadeDuration: 0.16)
 
         let restoreItem = DispatchWorkItem { [weak self] in
@@ -251,7 +309,7 @@ final class SoundManager: @unchecked Sendable {
 
     // MARK: - Clean Single-Track Celebratory Voice-Over (No Overlapping Voices)
 
-    /// Phát duy nhất 1 giọng lồng tiếng chúc mừng rõ ràng (ngắt giọng cũ trước khi phát, không chồng giọng)
+    /// Phát duy nhất 1 giọng lồng tiếng chúc mừng rõ ràng (không chồng giọng)
     /// dành riêng cho kết quả đặc biệt: 2 mặt giống nhau hoặc 3 mặt giống nhau.
     func playVoice(_ event: VoiceEvent, delay: TimeInterval = 0, volume: Float = 1.0) {
         audioQueue.async { [weak self] in

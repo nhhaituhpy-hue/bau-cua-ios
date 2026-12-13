@@ -14,15 +14,15 @@ struct RulesGuideView: View {
                 "Bộ xúc xắc gồm 3 viên gỗ khắc 6 linh vật tranh Đông Hồ: Bầu, Cua, Tôm, Cá, Gà và Nai — mỗi mặt đều có xác suất xuất hiện công bằng như nhau (1/6).",
                 "Phiên bản này giữ trọn nét thuần khiết gia đình: KHÔNG đặt cược, KHÔNG tiền ảo, an toàn cho trẻ em và cả nhà cùng chơi (4+)."
             ],
-            tip: "Hãy bật âm lượng để thư giãn cùng tiếng gió thổi vi vu và tiếng suối chảy róc rách dưới tán cây đa nhé!"
+            tip: "Hãy bật nhạc nền để thư giãn cùng tiếng sáo trúc không lời đổi giai điệu ngẫu nhiên dưới tán cây đa nhé!"
         ),
         (
             title: "2. Ba Bước Xóc Bát Cổ Điển",
             icon: "sparkles",
             bullets: [
-                "Bước 1 — Đậy Nắp: Nhấn nút Đậy Nắp (hoặc chạm vào nắp bát sứ) để úp bát kín lên đĩa Bát Tràng.",
-                "Bước 2 — Xáo Ngẫu Nhiên: Nhấn Xáo Ngẫu Nhiên hoặc lắc nhẹ iPhone/iPad để 3 viên xúc xắc lăn rộn ràng trong bát sứ. Bạn có thể xáo thêm nhiều lần tùy thích.",
-                "Bước 3 — Mở Nắp: Nhấn Mở Nắp hoặc tự tay kéo nắp bát trượt sang một bên để \"nặn bát\" hồi hộp như ngoài đời thật!"
+                "Bước 1 — Đậy Nắp: Chạm trực tiếp nút ĐẬY NẮP ngay trên nắp bát sứ để úp bát kín lên đĩa Bát Tràng.",
+                "Bước 2 — Xóc Bát: Chạm nút XÓC BÁT trên nắp bát hoặc lắc nhẹ iPhone/iPad để 3 viên xúc xắc lăn rộn ràng trong bát sứ.",
+                "Bước 3 — Mở Nắp: Chạm nút MỞ NẮP ngay trên bát hoặc kéo tay trực tiếp nắp bát trượt sang bên để \"nặn bát\" hồi hộp như ngoài đời thật!"
             ],
             tip: "Kéo nắp bát nhè nhẹ sang bên cạnh cho cảm giác nặn bát truyền thống cực kỳ thú vị!"
         ),

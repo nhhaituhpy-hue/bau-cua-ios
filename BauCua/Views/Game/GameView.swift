@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Màn hình chiếu cói xóc bát Bầu Cua cổ điển (Landscape):
-/// - Đĩa sứ Bát Tràng & 3 xúc xắc tranh Đông Hồ đặt cân đối chính giữa tấm chiếu cói.
-/// - Thanh lịch sử kết quả & 3 nút thao tác (Đậy Nắp • Xáo Ngẫu Nhiên • Mở Nắp) xếp hàng ngang gọn gàng phía dưới.
+/// - Đĩa sứ Bát Tràng & Nắp bát sứ (gắn trực tiếp nút Đậy nắp / Xóc bát / Mở nắp + kéo nặn bát) nằm cân đối chính giữa chiếu cói.
+/// - Thanh Lịch sử kết quả gọn gàng, thanh thoát nằm ngang phía dưới chiếu.
 struct GameView: View {
     @ObservedObject var settings: SettingsStore
     @StateObject private var viewModel: BauCuaViewModel
@@ -29,16 +29,16 @@ struct GameView: View {
             // Lớp bóng tán lá cây đa khẽ đung đưa trên chiếu cói
             BanyanShadowOverlay()
 
-            // Bố cục chính cân đối chính giữa chiếu (iPhone SE -> iPad Pro 13")
+            // Bố cục tối giản, chuyên nghiệp: Đĩa & Bát ở chính giữa chiếu, Lịch sử hàng ngang phía dưới
             GeometryReader { geo in
                 let isCompactHeight = geo.size.height < 460
                 let isCompactWidth = geo.size.width < 760
                 let horizontalPad = max(12, min(28, geo.size.width * 0.028))
                 let topBarReserve: CGFloat = isCompactHeight ? 42 : 52
-                let bottomBarReserve: CGFloat = isCompactHeight ? 74 : 96
-                let availableStageH = max(180, geo.size.height - topBarReserve - bottomBarReserve - (isCompactHeight ? 18 : 34))
+                let bottomBarReserve: CGFloat = isCompactHeight ? 54 : 68
+                let availableStageH = max(195, geo.size.height - topBarReserve - bottomBarReserve - (isCompactHeight ? 16 : 28))
                 let availableStageW = geo.size.width - horizontalPad * 2
-                let stageSize = min(availableStageH, availableStageW * 0.62, isCompactHeight ? 275 : 500)
+                let stageSize = min(availableStageH, availableStageW * 0.64, isCompactHeight ? 295 : 540)
 
                 VStack(spacing: isCompactHeight ? 4 : 8) {
                     // 1. Thanh công cụ trên cùng đồng bộ phong cách Ô Ăn Quan
@@ -46,7 +46,7 @@ struct GameView: View {
                         .padding(.horizontal, horizontalPad)
                         .zIndex(20)
 
-                    // 2. Đĩa sứ & Bát úp nằm cân đối chính giữa tấm chiếu cói
+                    // 2. Đĩa sứ & Nắp bát sứ (gắn trực tiếp nút thao tác) nằm cân đối chính giữa chiếu cói
                     Spacer(minLength: 0)
 
                     PorcelainStageView(viewModel: viewModel, stageSize: stageSize)
@@ -54,8 +54,8 @@ struct GameView: View {
 
                     Spacer(minLength: 0)
 
-                    // 3. Thanh ngang phía dưới: Lịch sử kết quả + 3 nút thao tác Đậy nắp / Xáo / Mở nắp
-                    bottomControlBar(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
+                    // 3. Thanh Lịch sử kết quả gọn gàng nằm ngang ở cạnh dưới chiếu
+                    bottomHistoryBar(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
                         .padding(.horizontal, horizontalPad)
                         .zIndex(20)
                 }
@@ -83,7 +83,7 @@ struct GameView: View {
                     colors: [
                         Color.black.opacity(0.24),
                         Color.clear,
-                        Color.black.opacity(0.26)
+                        Color.black.opacity(0.24)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -173,7 +173,7 @@ struct GameView: View {
 
             HStack(spacing: isCompactWidth ? 5 : 7) {
                 toolbarIconButton(
-                    systemImage: settings.musicEnabled ? "wind" : "speaker.slash.fill",
+                    systemImage: settings.musicEnabled ? "music.note" : "speaker.slash.fill",
                     enabled: true,
                     compact: isCompactWidth
                 ) {
@@ -181,7 +181,7 @@ struct GameView: View {
                     SoundManager.shared.play(.uiTap, volume: 0.55)
                     HapticManager.shared.tap()
                 }
-                .accessibilityLabel(settings.musicEnabled ? "Tắt âm thanh gió & suối" : "Bật âm thanh gió & suối")
+                .accessibilityLabel(settings.musicEnabled ? "Tắt nhạc sáo trúc" : "Bật nhạc sáo trúc")
 
                 toolbarIconButton(
                     systemImage: "arrow.counterclockwise",
@@ -230,145 +230,78 @@ struct GameView: View {
         .buttonStyle(FolkActionButtonStyle(variant: .subtlePill))
     }
 
-    // MARK: - Bottom Horizontal Control Bar (Lịch sử kết quả + 3 nút thao tác hàng ngang cân đối)
+    // MARK: - Bottom Horizontal History Strip (Thanh lịch sử kết quả cân đối phía dưới chiếu)
 
-    private func bottomControlBar(isCompactHeight: Bool, isCompactWidth: Bool) -> some View {
-        HStack(spacing: isCompactWidth ? 10 : 16) {
-            // Cột trái: Lịch sử các lượt vừa mở (hiển thị bằng hình ảnh trực quan, không chữ rườm rà)
-            historyStrip(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
+    private func bottomHistoryBar(isCompactHeight: Bool, isCompactWidth: Bool) -> some View {
+        let maxVisible = isCompactWidth ? 4 : 6
+        let iconSide: CGFloat = isCompactHeight ? 24 : 30
 
-            // Đường kẻ vàng ngăn cách mảnh
-            Rectangle()
-                .fill(FolkTheme.warmGold.opacity(0.35))
-                .frame(width: 1, height: isCompactHeight ? 34 : 44)
-
-            // Cột phải: 3 nút thao tác chính xếp hàng ngang cân đối
-            HStack(spacing: isCompactWidth ? 7 : 11) {
-                horizontalActionButton(
-                    title: "Đậy Nắp",
-                    icon: "tray.and.arrow.down.fill",
-                    enabled: viewModel.phase.canCloseLid,
-                    variant: viewModel.primaryGuidedAction == .close ? .primaryRed : .secondaryWood,
-                    compactHeight: isCompactHeight,
-                    compactWidth: isCompactWidth
-                ) {
-                    viewModel.closeLid()
-                }
-
-                horizontalActionButton(
-                    title: viewModel.phase == .shaking ? "Đang Xáo..." : "Xáo Ngẫu Nhiên",
-                    icon: "dice.fill",
-                    enabled: viewModel.phase.canShake,
-                    variant: viewModel.primaryGuidedAction == .shake ? .primaryRed : .secondaryWood,
-                    compactHeight: isCompactHeight,
-                    compactWidth: isCompactWidth
-                ) {
-                    viewModel.shakeBowl()
-                }
-
-                horizontalActionButton(
-                    title: "Mở Nắp",
-                    icon: "sparkles",
-                    enabled: viewModel.phase.canOpenLid,
-                    variant: viewModel.primaryGuidedAction == .open ? .jadeAccent : .secondaryWood,
-                    compactHeight: isCompactHeight,
-                    compactWidth: isCompactWidth
-                ) {
-                    viewModel.openLid()
-                }
+        return HStack(spacing: isCompactWidth ? 8 : 12) {
+            HStack(spacing: 5) {
+                Image(systemName: "clock.arrow.circlepath")
+                    .font(.system(size: 11.5, weight: .bold))
+                    .foregroundStyle(FolkTheme.warmGold)
+                Text("Lịch sử")
+                    .font(.system(size: isCompactHeight ? 11 : 12.5, weight: .bold, design: .serif))
+                    .foregroundStyle(FolkTheme.brightGold)
             }
-        }
-        .padding(.horizontal, isCompactWidth ? 10 : 16)
-        .padding(.vertical, isCompactHeight ? 8 : 11)
-        .frame(maxWidth: 960)
-        .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(FolkTheme.darkWood.opacity(0.88))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.7)
-                )
-                .shadow(color: Color.black.opacity(0.50), radius: 14, y: 6)
-        )
-    }
 
-    private func historyStrip(isCompactHeight: Bool, isCompactWidth: Bool) -> some View {
-        let maxVisible = isCompactWidth ? 2 : 4
-        let iconSide: CGFloat = isCompactHeight ? 22 : 28
-
-        return VStack(alignment: .leading, spacing: 3) {
-            Text("Lịch sử")
-                .font(.system(size: 10, weight: .bold, design: .serif))
-                .foregroundStyle(FolkTheme.warmGold.opacity(0.9))
+            Rectangle()
+                .fill(FolkTheme.warmGold.opacity(0.32))
+                .frame(width: 1, height: iconSide)
 
             if viewModel.history.isEmpty {
-                Text("Chưa có lượt mở")
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(FolkTheme.parchment.opacity(0.55))
-                    .frame(height: iconSide + 6)
+                Text("Chạm nút trên bát để Đậy Nắp → Xóc Bát → Mở Nắp (hoặc kéo bát để nặn)")
+                    .font(.system(size: isCompactHeight ? 11 : 12.5, weight: .medium))
+                    .foregroundStyle(FolkTheme.parchment.opacity(0.75))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             } else {
-                HStack(spacing: 6) {
-                    ForEach(viewModel.history.prefix(maxVisible)) { item in
-                        HStack(spacing: 3) {
-                            ForEach(0..<3, id: \.self) { idx in
-                                Image(item.faces[idx].assetName)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: iconSide, height: iconSide)
-                                    .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                            .strokeBorder(FolkTheme.warmGold.opacity(0.55), lineWidth: 0.7)
-                                    )
-                            }
-                        }
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 3)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(item.tier.isCelebratory ? FolkTheme.lacquerRed.opacity(0.75) : Color.black.opacity(0.34))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                        .strokeBorder(
-                                            item.tier.isCelebratory ? FolkTheme.brightGold : FolkTheme.warmGold.opacity(0.28),
-                                            lineWidth: item.tier.isCelebratory ? 1.3 : 0.8
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 7) {
+                        ForEach(viewModel.history.prefix(maxVisible)) { item in
+                            HStack(spacing: 3.5) {
+                                ForEach(0..<3, id: \.self) { idx in
+                                    Image(item.faces[idx].assetName)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: iconSide, height: iconSide)
+                                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                                .strokeBorder(FolkTheme.warmGold.opacity(0.55), lineWidth: 0.7)
                                         )
-                                )
-                        )
+                                }
+                            }
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 4)
+                            .background(
+                                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                    .fill(item.tier.isCelebratory ? FolkTheme.lacquerRed.opacity(0.78) : Color.black.opacity(0.34))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                            .strokeBorder(
+                                                item.tier.isCelebratory ? FolkTheme.brightGold : FolkTheme.warmGold.opacity(0.28),
+                                                lineWidth: item.tier.isCelebratory ? 1.4 : 0.8
+                                            )
+                                    )
+                            )
+                        }
                     }
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func horizontalActionButton(
-        title: String,
-        icon: String,
-        enabled: Bool,
-        variant: FolkActionButtonStyle.Variant,
-        compactHeight: Bool,
-        compactWidth: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            HStack(spacing: compactWidth ? 5 : 7) {
-                Image(systemName: icon)
-                    .font(.system(size: compactHeight ? 13.5 : 16, weight: .bold))
-                    .foregroundStyle(enabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.35))
-
-                Text(title)
-                    .font(.system(size: compactHeight ? 12.5 : 14.5, weight: .bold, design: .serif))
-                    .foregroundStyle(enabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.45))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .padding(.horizontal, compactWidth ? 10 : 16)
-            .padding(.vertical, compactHeight ? 10 : 13)
-            .frame(minWidth: compactWidth ? 96 : 132)
-        }
-        .disabled(!enabled)
-        .opacity(enabled ? 1.0 : 0.54)
-        .buttonStyle(FolkActionButtonStyle(variant: variant))
+        .padding(.horizontal, isCompactWidth ? 12 : 18)
+        .padding(.vertical, isCompactHeight ? 7 : 9)
+        .frame(maxWidth: 780)
+        .background(
+            Capsule()
+                .fill(FolkTheme.darkWood.opacity(0.86))
+                .overlay(
+                    Capsule()
+                        .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.5)
+                )
+                .shadow(color: Color.black.opacity(0.45), radius: 12, y: 5)
+        )
     }
 }
