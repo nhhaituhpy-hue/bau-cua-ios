@@ -14,7 +14,7 @@
 		97D0BB150624E8C030A87C1C /* Mascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0496B3BDE2F3FC085C3109B3 /* Mascot.swift */; };
 		716CE9D4B3506757202FBE7C /* RollResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C9B2F643827FBE4BC81C02 /* RollResult.swift */; };
 		71BE69DD904DEDE3FF39CD5D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 708637C3C97397768261848A /* Assets.xcassets */; };
-		EA08221A20E17E5E8CC20411 /* bgm_sao_dieu.wav in Resources */ = {isa = PBXBuildFile; fileRef = 59CFF67E8291503D8AED48BD /* bgm_sao_dieu.wav */; };
+		DF13FB255D0BCAA1DA81234D /* bgm_nature.wav in Resources */ = {isa = PBXBuildFile; fileRef = 504777D3D03161505A53A045 /* bgm_nature.wav */; };
 		FF3C5EC730A212D31E3629A7 /* bowl_shake.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */; };
 		27BDB4E2620F279D384AE7AD /* cheer_double.wav in Resources */ = {isa = PBXBuildFile; fileRef = EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */; };
 		C33E0321B024492156FF7FEB /* cheer_triple.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */; };
@@ -22,19 +22,8 @@
 		5DCFB70AED548B0C8AC576ED /* lid_open.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1147E4BB42A723370D4E534E /* lid_open.wav */; };
 		2788DAC8DDD833EA5DE2DFF8 /* result_normal.wav in Resources */ = {isa = PBXBuildFile; fileRef = B2004008D9E1BBEF19778191 /* result_normal.wav */; };
 		ABC6CF59DAEC7BD558F99D17 /* ui_tap.wav in Resources */ = {isa = PBXBuildFile; fileRef = F729D3167C1EDEF837324891 /* ui_tap.wav */; };
-		B8628FEFF055C9C735983B7E /* voice_close_a.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 86B9EF79C1827F32C8C88376 /* voice_close_a.mp3 */; };
-		D9D8D0DA313B85F5143FE5B8 /* voice_close_b.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 385C2FE17D3FC59A2894E6C6 /* voice_close_b.mp3 */; };
 		3B547E194CF4AFCECEC35311 /* voice_double_a.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D917C04D7D13B14A3BDB4655 /* voice_double_a.mp3 */; };
 		A8B15D1BE9B9A9969A1707FB /* voice_double_b.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9209DF60A5F457EB42BD6C6C /* voice_double_b.mp3 */; };
-		06F1514073B9315EE519167C /* voice_kid_cheer_1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 6677E46DF7B9677C1036BE55 /* voice_kid_cheer_1.mp3 */; };
-		28C782F725E7440C0F9869C3 /* voice_kid_cheer_2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 88F0FD5D3F51FC8B925714E4 /* voice_kid_cheer_2.mp3 */; };
-		8DBB3C93F6A56ADB5CAB5598 /* voice_kid_triple_1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9B1C6484352EA3EFC5AE9F01 /* voice_kid_triple_1.mp3 */; };
-		D32386DB6D62AC5A294561D1 /* voice_kid_triple_2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 6129B0C20B81FC1EC4FE78D7 /* voice_kid_triple_2.mp3 */; };
-		3141EB71D28B7B35CC1DF449 /* voice_normal_a.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4F5B04689CEEEA73CBDD8B5B /* voice_normal_a.mp3 */; };
-		9250911E7489E9C5F98BC955 /* voice_normal_b.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 09A5C22833A368043712A5A5 /* voice_normal_b.mp3 */; };
-		8ABADAB81E21ECFF8B3CC296 /* voice_normal_c.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0A321C047904EC2195884B80 /* voice_normal_c.mp3 */; };
-		4490B7A632FA6460F1AA132E /* voice_open_a.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = ABD24D3408F45EC2558574FD /* voice_open_a.mp3 */; };
-		61E645AF5CB032C32F60340E /* voice_open_b.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 962E74A97151B2D0B24A8DB1 /* voice_open_b.mp3 */; };
 		1E66489DF87EDC15B5245FAF /* voice_triple_a.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 94C42D75D693B066309FEDD5 /* voice_triple_a.mp3 */; };
 		B6BBA72051E54D85A0E5F598 /* voice_triple_b.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 6BEBE54CBE5B5F2277B11775 /* voice_triple_b.mp3 */; };
 		7BA4D81F9F06C08286943E9C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF77294B98D38798E98E6664 /* PrivacyInfo.xcprivacy */; };
@@ -73,7 +62,7 @@
 		0496B3BDE2F3FC085C3109B3 /* Mascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mascot.swift"; sourceTree = "<group>"; };
 		B0C9B2F643827FBE4BC81C02 /* RollResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RollResult.swift"; sourceTree = "<group>"; };
 		708637C3C97397768261848A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
-		59CFF67E8291503D8AED48BD /* bgm_sao_dieu.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_sao_dieu.wav"; sourceTree = "<group>"; };
+		504777D3D03161505A53A045 /* bgm_nature.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bgm_nature.wav"; sourceTree = "<group>"; };
 		2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "bowl_shake.wav"; sourceTree = "<group>"; };
 		EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "cheer_double.wav"; sourceTree = "<group>"; };
 		6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "cheer_triple.wav"; sourceTree = "<group>"; };
@@ -81,19 +70,8 @@
 		1147E4BB42A723370D4E534E /* lid_open.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "lid_open.wav"; sourceTree = "<group>"; };
 		B2004008D9E1BBEF19778191 /* result_normal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "result_normal.wav"; sourceTree = "<group>"; };
 		F729D3167C1EDEF837324891 /* ui_tap.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "ui_tap.wav"; sourceTree = "<group>"; };
-		86B9EF79C1827F32C8C88376 /* voice_close_a.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_close_a.mp3"; sourceTree = "<group>"; };
-		385C2FE17D3FC59A2894E6C6 /* voice_close_b.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_close_b.mp3"; sourceTree = "<group>"; };
 		D917C04D7D13B14A3BDB4655 /* voice_double_a.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_double_a.mp3"; sourceTree = "<group>"; };
 		9209DF60A5F457EB42BD6C6C /* voice_double_b.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_double_b.mp3"; sourceTree = "<group>"; };
-		6677E46DF7B9677C1036BE55 /* voice_kid_cheer_1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_kid_cheer_1.mp3"; sourceTree = "<group>"; };
-		88F0FD5D3F51FC8B925714E4 /* voice_kid_cheer_2.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_kid_cheer_2.mp3"; sourceTree = "<group>"; };
-		9B1C6484352EA3EFC5AE9F01 /* voice_kid_triple_1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_kid_triple_1.mp3"; sourceTree = "<group>"; };
-		6129B0C20B81FC1EC4FE78D7 /* voice_kid_triple_2.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_kid_triple_2.mp3"; sourceTree = "<group>"; };
-		4F5B04689CEEEA73CBDD8B5B /* voice_normal_a.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_normal_a.mp3"; sourceTree = "<group>"; };
-		09A5C22833A368043712A5A5 /* voice_normal_b.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_normal_b.mp3"; sourceTree = "<group>"; };
-		0A321C047904EC2195884B80 /* voice_normal_c.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_normal_c.mp3"; sourceTree = "<group>"; };
-		ABD24D3408F45EC2558574FD /* voice_open_a.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_open_a.mp3"; sourceTree = "<group>"; };
-		962E74A97151B2D0B24A8DB1 /* voice_open_b.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_open_b.mp3"; sourceTree = "<group>"; };
 		94C42D75D693B066309FEDD5 /* voice_triple_a.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_triple_a.mp3"; sourceTree = "<group>"; };
 		6BEBE54CBE5B5F2277B11775 /* voice_triple_b.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "voice_triple_b.mp3"; sourceTree = "<group>"; };
 		A734BF3821DE561FDC2E9DB8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
@@ -192,7 +170,7 @@
 		8113BD7EA28C4406B304887D /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
-				59CFF67E8291503D8AED48BD /* bgm_sao_dieu.wav */,
+				504777D3D03161505A53A045 /* bgm_nature.wav */,
 				2C27FFA38FD24C90D51665E0 /* bowl_shake.wav */,
 				EFD4E82519FCE5EA85C7F010 /* cheer_double.wav */,
 				6CB5BB85D2EC531048C369E1 /* cheer_triple.wav */,
@@ -200,19 +178,8 @@
 				1147E4BB42A723370D4E534E /* lid_open.wav */,
 				B2004008D9E1BBEF19778191 /* result_normal.wav */,
 				F729D3167C1EDEF837324891 /* ui_tap.wav */,
-				86B9EF79C1827F32C8C88376 /* voice_close_a.mp3 */,
-				385C2FE17D3FC59A2894E6C6 /* voice_close_b.mp3 */,
 				D917C04D7D13B14A3BDB4655 /* voice_double_a.mp3 */,
 				9209DF60A5F457EB42BD6C6C /* voice_double_b.mp3 */,
-				6677E46DF7B9677C1036BE55 /* voice_kid_cheer_1.mp3 */,
-				88F0FD5D3F51FC8B925714E4 /* voice_kid_cheer_2.mp3 */,
-				9B1C6484352EA3EFC5AE9F01 /* voice_kid_triple_1.mp3 */,
-				6129B0C20B81FC1EC4FE78D7 /* voice_kid_triple_2.mp3 */,
-				4F5B04689CEEEA73CBDD8B5B /* voice_normal_a.mp3 */,
-				09A5C22833A368043712A5A5 /* voice_normal_b.mp3 */,
-				0A321C047904EC2195884B80 /* voice_normal_c.mp3 */,
-				ABD24D3408F45EC2558574FD /* voice_open_a.mp3 */,
-				962E74A97151B2D0B24A8DB1 /* voice_open_b.mp3 */,
 				94C42D75D693B066309FEDD5 /* voice_triple_a.mp3 */,
 				6BEBE54CBE5B5F2277B11775 /* voice_triple_b.mp3 */,
 			);
@@ -401,7 +368,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				71BE69DD904DEDE3FF39CD5D /* Assets.xcassets */,
-				EA08221A20E17E5E8CC20411 /* bgm_sao_dieu.wav */,
+				DF13FB255D0BCAA1DA81234D /* bgm_nature.wav */,
 				FF3C5EC730A212D31E3629A7 /* bowl_shake.wav */,
 				27BDB4E2620F279D384AE7AD /* cheer_double.wav */,
 				C33E0321B024492156FF7FEB /* cheer_triple.wav */,
@@ -409,19 +376,8 @@
 				5DCFB70AED548B0C8AC576ED /* lid_open.wav */,
 				2788DAC8DDD833EA5DE2DFF8 /* result_normal.wav */,
 				ABC6CF59DAEC7BD558F99D17 /* ui_tap.wav */,
-				B8628FEFF055C9C735983B7E /* voice_close_a.mp3 */,
-				D9D8D0DA313B85F5143FE5B8 /* voice_close_b.mp3 */,
 				3B547E194CF4AFCECEC35311 /* voice_double_a.mp3 */,
 				A8B15D1BE9B9A9969A1707FB /* voice_double_b.mp3 */,
-				06F1514073B9315EE519167C /* voice_kid_cheer_1.mp3 */,
-				28C782F725E7440C0F9869C3 /* voice_kid_cheer_2.mp3 */,
-				8DBB3C93F6A56ADB5CAB5598 /* voice_kid_triple_1.mp3 */,
-				D32386DB6D62AC5A294561D1 /* voice_kid_triple_2.mp3 */,
-				3141EB71D28B7B35CC1DF449 /* voice_normal_a.mp3 */,
-				9250911E7489E9C5F98BC955 /* voice_normal_b.mp3 */,
-				8ABADAB81E21ECFF8B3CC296 /* voice_normal_c.mp3 */,
-				4490B7A632FA6460F1AA132E /* voice_open_a.mp3 */,
-				61E645AF5CB032C32F60340E /* voice_open_b.mp3 */,
 				1E66489DF87EDC15B5245FAF /* voice_triple_a.mp3 */,
 				B6BBA72051E54D85A0E5F598 /* voice_triple_b.mp3 */,
 				7BA4D81F9F06C08286943E9C /* PrivacyInfo.xcprivacy */,

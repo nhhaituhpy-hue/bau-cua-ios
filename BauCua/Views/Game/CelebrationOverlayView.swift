@@ -17,16 +17,16 @@ struct CelebrationOverlayView: View {
     private var kidBubbles: [(text: String, xRatio: CGFloat, yRatio: CGFloat, rot: Double)] {
         if isTriple {
             return [
-                ("HOAN HÔ!", 0.14, 0.26, -8),
-                ("BA MẶT LUÔN KÌA!", 0.44, 0.18, 5),
-                ("ĐỈNH QUÁ ĐI!", 0.16, 0.78, 6),
-                ("TAM BẢO RỒI!", 0.48, 0.82, -5)
+                ("HOAN HÔ!", 0.20, 0.30, -8),
+                ("BA MẶT LUÔN KÌA!", 0.80, 0.28, 6),
+                ("ĐỈNH QUÁ ĐI!", 0.22, 0.66, 6),
+                ("TAM BẢO RỒI!", 0.78, 0.64, -6)
             ]
         } else {
             return [
-                ("HOAN HÔ!", 0.15, 0.26, -7),
-                ("HAY QUÁ!", 0.45, 0.20, 6),
-                ("RA ĐÔI RỒI!", 0.18, 0.79, 5)
+                ("HOAN HÔ!", 0.21, 0.32, -7),
+                ("HAY QUÁ!", 0.79, 0.30, 6),
+                ("RA ĐÔI RỒI!", 0.77, 0.62, -5)
             ]
         }
     }
@@ -34,9 +34,9 @@ struct CelebrationOverlayView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                // 1. Cánh hoa mai & tia sáng vàng bung tỏa từ giữa sân khấu đĩa bát
-                let originX = geo.size.width * 0.34
-                let originY = geo.size.height * 0.54
+                // 1. Cánh hoa mai & tia sáng vàng bung tỏa từ đĩa sứ chính giữa chiếu
+                let originX = geo.size.width * 0.50
+                let originY = geo.size.height * 0.46
                 let particleCount = isTriple ? 22 : 14
 
                 ForEach(0..<particleCount, id: \.self) { idx in
@@ -132,7 +132,7 @@ struct CelebrationOverlayView: View {
                         )
                         .shadow(color: Color.black.opacity(0.55), radius: 14, y: 6)
                 )
-                .position(x: geo.size.width * 0.34, y: max(84, geo.size.height * 0.16))
+                .position(x: geo.size.width * 0.50, y: max(76, geo.size.height * 0.14))
                 .scaleEffect(animateBurst ? 1.0 : 0.72)
                 .opacity(animateBurst ? 1.0 : 0.0)
                 .animation(.spring(response: 0.42, dampingFraction: 0.68), value: animateBurst)

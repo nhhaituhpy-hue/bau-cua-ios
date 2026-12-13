@@ -9,8 +9,8 @@ struct PorcelainStageView: View {
     @State private var pulseReady = false
 
     var body: some View {
-        let plateDiameter = stageSize * 0.78
-        let dieSize = plateDiameter * 0.305
+        let plateDiameter = stageSize * 0.84
+        let dieSize = plateDiameter * 0.215
         let bowlDiameter = plateDiameter * 0.80
 
         ZStack {
@@ -52,8 +52,8 @@ struct PorcelainStageView: View {
                     )
                     .rotationEffect(.degrees(placement.rotationDegrees))
                     .offset(
-                        x: placement.normalizedOffsetX * (plateDiameter * 0.37),
-                        y: placement.normalizedOffsetY * (plateDiameter * 0.37)
+                        x: placement.normalizedOffsetX * (plateDiameter * 0.435),
+                        y: placement.normalizedOffsetY * (plateDiameter * 0.435)
                     )
                     // Ẩn nhẹ xúc xắc trong lúc đang xáo để tránh lộ mặt trước khi mở
                     .opacity(viewModel.phase == .shaking ? 0.0 : 1.0)
@@ -115,8 +115,8 @@ struct PorcelainStageView: View {
         if viewModel.phase.isLidCoveringPlate {
             return .zero
         }
-        // Khi mở nắp, bát trượt gọn sang góc trên-trái bên cạnh đĩa trên chiếu cói, lộ hoàn toàn 3 xúc xắc
-        return CGSize(width: -plateDiameter * 0.56, height: -plateDiameter * 0.44)
+        // Khi mở nắp, bát trượt gọn sang bên trái đĩa trên chiếu cói để giữ đĩa nằm cân đối chính giữa chiếu!
+        return CGSize(width: -plateDiameter * 0.86, height: -plateDiameter * 0.04)
     }
 
     private func handleLidTap() {
@@ -400,30 +400,14 @@ private struct FolkDieView: View {
                         )
                 )
 
-            // Mặt tranh Đông Hồ giấy dó lồng khít bên trong khung gỗ
-            ZStack(alignment: .bottom) {
-                Image(mascot.assetName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: size - 8, height: size - 8)
-                    .clipShape(RoundedRectangle(cornerRadius: max(4, corner - 3), style: .continuous))
-
-                // Dải tên linh vật nhỏ rõ nét ở cạnh dưới mặt xúc xắc
-                Text(mascot.displayName.uppercased())
-                    .font(.system(size: max(8.5, size * 0.145), weight: .black, design: .serif))
-                    .foregroundStyle(FolkTheme.parchment)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 1.5)
-                    .background(
-                        Capsule()
-                            .fill(FolkTheme.darkWood.opacity(0.84))
-                            .overlay(Capsule().strokeBorder(FolkTheme.warmGold.opacity(0.7), lineWidth: 0.7))
-                    )
-                    .padding(.bottom, 3)
-            }
-            .frame(width: size - 8, height: size - 8)
+            // Mặt tranh Đông Hồ giấy dó thuần khiết (lược bỏ chữ chú thích để hình linh vật sắc nét & gọn đẹp)
+            Image(mascot.assetName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size - 6, height: size - 6)
+                .clipShape(RoundedRectangle(cornerRadius: max(4, corner - 2.5), style: .continuous))
         }
-        .scaleEffect(isMatchedHighlight ? 1.07 : 1.0)
+        .scaleEffect(isMatchedHighlight ? 1.06 : 1.0)
         .animation(.spring(response: 0.35, dampingFraction: 0.65), value: isMatchedHighlight)
         .accessibilityLabel("Mặt \(mascot.displayName)")
     }

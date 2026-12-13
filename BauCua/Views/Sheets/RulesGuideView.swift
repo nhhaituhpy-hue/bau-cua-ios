@@ -14,7 +14,7 @@ struct RulesGuideView: View {
                 "Bộ xúc xắc gồm 3 viên gỗ khắc 6 linh vật tranh Đông Hồ: Bầu, Cua, Tôm, Cá, Gà và Nai — mỗi mặt đều có xác suất xuất hiện công bằng như nhau (1/6).",
                 "Phiên bản này giữ trọn nét thuần khiết gia đình: KHÔNG đặt cược, KHÔNG tiền ảo, an toàn cho trẻ em và cả nhà cùng chơi (4+)."
             ],
-            tip: "Hãy bật âm lượng để thưởng thức tiếng sáo diều vi vu giữa trưa hè sân đình nhé!"
+            tip: "Hãy bật âm lượng để thư giãn cùng tiếng gió thổi vi vu và tiếng suối chảy róc rách dưới tán cây đa nhé!"
         ),
         (
             title: "2. Ba Bước Xóc Bát Cổ Điển",
@@ -30,9 +30,9 @@ struct RulesGuideView: View {
             title: "3. Tiếng Trẻ Con Hò Reo & Kết Quả",
             icon: "party.popper.fill",
             bullets: [
-                "Kết quả bình thường (3 mặt khác nhau): Phát tiếng chuông gỗ ấm áp cùng lời đọc nhẹ nhàng, bảng 6 linh vật sẽ sáng rõ 3 con vừa ra.",
-                "Xuất hiện 2 mặt giống nhau (Song Hỷ): Pháo hoa vàng nở rộ cùng tiếng vỗ tay và đám trẻ con sân đình hò reo rộn ràng!",
-                "Xuất hiện 3 mặt giống nhau (Tam Bảo): Trống hội làng, hoa vàng rực rỡ và cả sân đình vỡ òa tiếng trẻ con hò reo chúc mừng!"
+                "Kết quả bình thường (3 mặt khác nhau): Chỉ phát tiếng chuông gỗ nhẹ nhàng thanh thoát, không lồng tiếng lặp lại gây rối tai.",
+                "Xuất hiện 2 mặt giống nhau (Song Hỷ): Pháo hoa vàng bung nở cùng tiếng vỗ tay và lời hò reo rộn ràng, rõ ràng!",
+                "Xuất hiện 3 mặt giống nhau (Tam Bảo): Trống hội làng, hoa vàng rực rỡ và tiếng hò reo chúc mừng vang dậy sân đình!"
             ],
             tip: "Bạn có thể nghe thử giọng lồng tiếng & tiếng trẻ con hò reo ngay trong mục Cài Đặt."
         )

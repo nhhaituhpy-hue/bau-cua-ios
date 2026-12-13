@@ -112,8 +112,8 @@ final class BauCuaViewModel: ObservableObject {
         }
 
         HapticManager.shared.lidClose()
-        SoundManager.shared.play(.lidClose, volume: 0.92)
-        SoundManager.shared.playVoice(.closeLid, delay: 0.10, volume: 0.94)
+        SoundManager.shared.stopVoices()
+        SoundManager.shared.play(.lidClose, volume: 0.90)
     }
 
     /// Bước 2: Xáo bát ngẫu nhiên (hỗ trợ cả nhấn nút lẫn lắc máy, có thể xáo lại nhiều lần trước khi mở!).
@@ -179,8 +179,8 @@ final class BauCuaViewModel: ObservableObject {
         guard phase.canOpenLid else { return }
 
         revealTask?.cancel()
-        SoundManager.shared.play(.lidOpen, volume: 0.92)
-        SoundManager.shared.playVoice(.openLid, delay: 0.02, volume: 0.94)
+        SoundManager.shared.stopVoices()
+        SoundManager.shared.play(.lidOpen, volume: 0.90)
         HapticManager.shared.lidOpen()
 
         let rolledNow: RollResult
@@ -210,29 +210,26 @@ final class BauCuaViewModel: ObservableObject {
             phase = .revealed
         }
 
-        // Sau khi nắp mở hé rõ mặt (~0.42s), phát âm thanh & hò reo tương ứng với kết quả!
+        // Sau khi nắp mở hé rõ mặt (~0.38s), chỉ phát tiếng hò reo & lồng tiếng khi ra 2 mặt hoặc 3 mặt giống nhau!
         revealTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 420_000_000)
+            try? await Task.sleep(nanoseconds: 380_000_000)
             guard let self, !Task.isCancelled, self.phase == .revealed else { return }
 
             HapticManager.shared.celebrate(tier: rolledNow.tier)
 
             switch rolledNow.tier {
             case .tripleMatch:
-                SoundManager.shared.play(.cheerTriple, volume: 1.0)
-                SoundManager.shared.playVoice(.tripleCheer, delay: 0.08, volume: 1.0)
-                self.triggerCelebration(tier: rolledNow.tier, duration: 4.2)
+                SoundManager.shared.play(.cheerTriple, volume: 0.62)
+                SoundManager.shared.playVoice(.tripleCheer, delay: 0.14, volume: 1.0)
+                self.triggerCelebration(tier: rolledNow.tier, duration: 4.0)
 
             case .doubleMatch:
-                SoundManager.shared.play(.cheerDouble, volume: 0.96)
-                SoundManager.shared.playVoice(.doubleCheer, delay: 0.08, volume: 0.98)
-                self.triggerCelebration(tier: rolledNow.tier, duration: 3.4)
+                SoundManager.shared.play(.cheerDouble, volume: 0.56)
+                SoundManager.shared.playVoice(.doubleCheer, delay: 0.14, volume: 1.0)
+                self.triggerCelebration(tier: rolledNow.tier, duration: 3.3)
 
             case .normal:
-                SoundManager.shared.play(.resultNormal, volume: 0.84)
-                if isFreshRoll {
-                    SoundManager.shared.playVoice(.resultNormal, delay: 0.14, volume: 0.92)
-                }
+                SoundManager.shared.play(.resultNormal, volume: 0.78)
             }
         }
     }

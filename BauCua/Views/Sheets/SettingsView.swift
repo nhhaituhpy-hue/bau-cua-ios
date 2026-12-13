@@ -8,10 +8,10 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Âm thanh, Sáo diều & Lồng tiếng") {
-                    Toggle("Tiếng sáo diều vi vu nền sân đình", isOn: $settings.musicEnabled)
+                Section("Âm thanh Thiên nhiên & Hò reo") {
+                    Toggle("Tiếng gió thổi vi vu & suối chảy róc rách", isOn: $settings.musicEnabled)
                     if settings.musicEnabled {
-                        Picker("Âm lượng tiếng sáo diều", selection: $settings.musicVolume) {
+                        Picker("Âm lượng âm thanh nền", selection: $settings.musicVolume) {
                             ForEach(MusicVolumeLevel.allCases) { level in
                                 Text(level.displayName).tag(level)
                             }
@@ -19,21 +19,21 @@ struct SettingsView: View {
                         .pickerStyle(.segmented)
                     }
                     Toggle("Hiệu ứng bát sứ, xúc xắc & vỗ tay", isOn: $settings.soundEnabled)
-                    Toggle("Lồng tiếng đậy/mở nắp & trẻ con hò reo", isOn: $settings.voiceEnabled)
+                    Toggle("Lồng tiếng hò reo khi ra 2 mặt / 3 mặt giống nhau", isOn: $settings.voiceEnabled)
 
                     if settings.voiceEnabled {
                         Button {
-                            SoundManager.shared.play(.cheerDouble, volume: 0.92)
-                            SoundManager.shared.playVoice(.doubleCheer, delay: 0.08, volume: 0.96)
+                            SoundManager.shared.play(.cheerDouble, volume: 0.56)
+                            SoundManager.shared.playVoice(.doubleCheer, delay: 0.14, volume: 1.0)
                         } label: {
-                            Label("Nghe thử tiếng trẻ con hò reo (2 mặt)", systemImage: "waveform.circle.fill")
+                            Label("Nghe thử tiếng hò reo (2 mặt giống nhau)", systemImage: "waveform.circle.fill")
                         }
 
                         Button {
-                            SoundManager.shared.play(.cheerTriple, volume: 0.95)
-                            SoundManager.shared.playVoice(.tripleCheer, delay: 0.08, volume: 1.0)
+                            SoundManager.shared.play(.cheerTriple, volume: 0.62)
+                            SoundManager.shared.playVoice(.tripleCheer, delay: 0.14, volume: 1.0)
                         } label: {
-                            Label("Nghe thử tiếng trẻ con hò reo (3 mặt)", systemImage: "party.popper.fill")
+                            Label("Nghe thử tiếng hò reo (3 mặt giống nhau)", systemImage: "party.popper.fill")
                         }
                     }
                 }

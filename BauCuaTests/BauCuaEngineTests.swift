@@ -103,16 +103,16 @@ final class BauCuaEngineTests: XCTestCase {
             case .normal: break
             }
 
-            // Kiểm tra 3 viên xúc xắc luôn nằm gọn trong lòng đĩa & tách bạch nhau
+            // Kiểm tra 3 viên xúc xắc luôn nằm gọn trong lòng đĩa & tách bạch tuyệt đối không đè nhau
             for i in 0..<3 {
                 let p = result.placements[i]
                 let radius = hypot(p.normalizedOffsetX, p.normalizedOffsetY)
-                XCTAssertGreaterThanOrEqual(radius, 0.34)
-                XCTAssertLessThanOrEqual(radius, 0.48)
+                XCTAssertGreaterThanOrEqual(radius, 0.46)
+                XCTAssertLessThanOrEqual(radius, 0.56)
                 for j in (i + 1)..<3 {
                     let q = result.placements[j]
                     let dist = hypot(p.normalizedOffsetX - q.normalizedOffsetX, p.normalizedOffsetY - q.normalizedOffsetY)
-                    XCTAssertGreaterThan(dist, 0.45, "Xúc xắc bị quá sát nhau ở lượt \(round)")
+                    XCTAssertGreaterThan(dist, 0.72, "Xúc xắc bị quá sát nhau ở lượt \(round)")
                 }
             }
         }

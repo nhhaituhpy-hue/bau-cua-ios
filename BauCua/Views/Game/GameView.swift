@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Màn hình chiếu cói xóc bát Bầu Cua cổ điển (Landscape), đặt trên nền sân gạch đỏ, chiếu cói
-/// & bóng tán cây đa mát mẻ, tập trung hoàn toàn vào 3 thao tác thuần dân gian: Đậy nắp – Xáo ngẫu nhiên – Mở nắp.
+/// Màn hình chiếu cói xóc bát Bầu Cua cổ điển (Landscape):
+/// - Đĩa sứ Bát Tràng & 3 xúc xắc tranh Đông Hồ đặt cân đối chính giữa tấm chiếu cói.
+/// - Thanh lịch sử kết quả & 3 nút thao tác (Đậy Nắp • Xáo Ngẫu Nhiên • Mở Nắp) xếp hàng ngang gọn gàng phía dưới.
 struct GameView: View {
     @ObservedObject var settings: SettingsStore
     @StateObject private var viewModel: BauCuaViewModel
@@ -28,44 +29,42 @@ struct GameView: View {
             // Lớp bóng tán lá cây đa khẽ đung đưa trên chiếu cói
             BanyanShadowOverlay()
 
-            // Bố cục chính đo chuẩn theo màn hình thật (từ iPhone SE đến iPad Pro 13")
+            // Bố cục chính cân đối chính giữa chiếu (iPhone SE -> iPad Pro 13")
             GeometryReader { geo in
                 let isCompactHeight = geo.size.height < 460
                 let isCompactWidth = geo.size.width < 760
                 let horizontalPad = max(12, min(28, geo.size.width * 0.028))
-                let dockWidth = min(330, max(238, geo.size.width * (isCompactWidth ? 0.38 : 0.34)))
-                let availableStageW = geo.size.width - dockWidth - horizontalPad * 2 - 20
-                let availableStageH = geo.size.height - (isCompactHeight ? 58 : 82)
-                let stageSize = min(availableStageW, availableStageH, isCompactHeight ? 330 : 520)
+                let topBarReserve: CGFloat = isCompactHeight ? 42 : 52
+                let bottomBarReserve: CGFloat = isCompactHeight ? 74 : 96
+                let availableStageH = max(180, geo.size.height - topBarReserve - bottomBarReserve - (isCompactHeight ? 18 : 34))
+                let availableStageW = geo.size.width - horizontalPad * 2
+                let stageSize = min(availableStageH, availableStageW * 0.62, isCompactHeight ? 275 : 500)
 
-                VStack(spacing: isCompactHeight ? 6 : 10) {
-                    // Thanh công cụ trên cùng đồng bộ phong cách Ô Ăn Quan
+                VStack(spacing: isCompactHeight ? 4 : 8) {
+                    // 1. Thanh công cụ trên cùng đồng bộ phong cách Ô Ăn Quan
                     topToolbar(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
                         .padding(.horizontal, horizontalPad)
                         .zIndex(20)
 
-                    // Khu vực sân khấu chiếu cói (trái) + Bảng thao tác 3 bước & Kết quả (phải)
-                    HStack(spacing: isCompactWidth ? 12 : 22) {
-                        // Sân khấu Đĩa sứ + 3 xúc xắc Đông Hồ + Nắp bát sứ
-                        VStack(spacing: 4) {
-                            Spacer(minLength: 0)
-                            PorcelainStageView(viewModel: viewModel, stageSize: max(220, stageSize))
-                            Spacer(minLength: 0)
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // 2. Đĩa sứ & Bát úp nằm cân đối chính giữa tấm chiếu cói
+                    Spacer(minLength: 0)
 
-                        // Bảng điều khiển gỗ sơn mài bên phải
-                        controlDock(isCompactHeight: isCompactHeight)
-                            .frame(width: dockWidth)
-                    }
-                    .padding(.horizontal, horizontalPad)
-                    .padding(.bottom, isCompactHeight ? 8 : 16)
+                    PorcelainStageView(viewModel: viewModel, stageSize: stageSize)
+                        .frame(maxWidth: .infinity, alignment: .center)
+
+                    Spacer(minLength: 0)
+
+                    // 3. Thanh ngang phía dưới: Lịch sử kết quả + 3 nút thao tác Đậy nắp / Xáo / Mở nắp
+                    bottomControlBar(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
+                        .padding(.horizontal, horizontalPad)
+                        .zIndex(20)
                 }
                 .padding(.top, isCompactHeight ? 6 : 12)
+                .padding(.bottom, isCompactHeight ? 8 : 16)
                 .frame(width: geo.size.width, height: geo.size.height)
             }
 
-            // Lớp hiệu ứng trẻ con hò reo & pháo sáng khi xuất hiện 2 mặt hoặc 3 mặt giống nhau
+            // Lớp hiệu ứng trẻ con hò reo & pháo sáng căn giữa đĩa khi xuất hiện 2 mặt / 3 mặt giống nhau
             if viewModel.isShowingCelebration,
                let tier = viewModel.activeCelebrationTier,
                let token = viewModel.celebrationToken {
@@ -74,7 +73,7 @@ struct GameView: View {
                     .zIndex(30)
             }
         }
-        // Ảnh nền sân gạch đỏ & chiếu cói đặt trong .background để không kéo giãn layout iPad
+        // Ảnh nền sân gạch đỏ & chiếu cói đặt trong .background để giữ đúng khung layout trên iPad
         .background {
             ZStack {
                 Image("bg_courtyard")
@@ -84,7 +83,7 @@ struct GameView: View {
                     colors: [
                         Color.black.opacity(0.24),
                         Color.clear,
-                        Color.black.opacity(0.22)
+                        Color.black.opacity(0.26)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -182,7 +181,7 @@ struct GameView: View {
                     SoundManager.shared.play(.uiTap, volume: 0.55)
                     HapticManager.shared.tap()
                 }
-                .accessibilityLabel(settings.musicEnabled ? "Tắt tiếng sáo diều" : "Bật tiếng sáo diều")
+                .accessibilityLabel(settings.musicEnabled ? "Tắt âm thanh gió & suối" : "Bật âm thanh gió & suối")
 
                 toolbarIconButton(
                     systemImage: "arrow.counterclockwise",
@@ -231,234 +230,145 @@ struct GameView: View {
         .buttonStyle(FolkActionButtonStyle(variant: .subtlePill))
     }
 
-    // MARK: - Control Dock (3 nút Đậy Nắp / Xáo Ngẫu Nhiên / Mở Nắp + Bảng 6 linh vật hiển thị kết quả)
+    // MARK: - Bottom Horizontal Control Bar (Lịch sử kết quả + 3 nút thao tác hàng ngang cân đối)
 
-    private func controlDock(isCompactHeight: Bool) -> some View {
-        VStack(spacing: isCompactHeight ? 8 : 12) {
-            // 1. Bảng hiển thị 6 linh vật Đông Hồ (chỉ để soi kết quả trực quan — KHÔNG đặt cược)
-            VStack(spacing: isCompactHeight ? 5 : 7) {
-                HStack {
-                    Text(resultPlaqueTitle)
-                        .font(.system(size: isCompactHeight ? 11.5 : 13, weight: .bold, design: .serif))
-                        .foregroundStyle(FolkTheme.brightGold)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    Spacer()
-                    if viewModel.phase == .revealed {
-                        Text(viewModel.currentRoll.tier.shortBadgeTitle)
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(viewModel.currentRoll.tier.isCelebratory ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.82))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2.5)
-                            .background(
-                                Capsule()
-                                    .fill(viewModel.currentRoll.tier.isCelebratory ? FolkTheme.lacquerRed : Color.black.opacity(0.35))
-                            )
-                    }
-                }
+    private func bottomControlBar(isCompactHeight: Bool, isCompactWidth: Bool) -> some View {
+        HStack(spacing: isCompactWidth ? 10 : 16) {
+            // Cột trái: Lịch sử các lượt vừa mở (hiển thị bằng hình ảnh trực quan, không chữ rườm rà)
+            historyStrip(isCompactHeight: isCompactHeight, isCompactWidth: isCompactWidth)
 
-                LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3),
-                    spacing: 6
-                ) {
-                    ForEach(Mascot.allCases) { mascot in
-                        let count = viewModel.phase == .revealed ? viewModel.currentRoll.count(of: mascot) : 0
-                        mascotResultTile(mascot: mascot, count: count, compact: isCompactHeight)
-                    }
-                }
-            }
+            // Đường kẻ vàng ngăn cách mảnh
+            Rectangle()
+                .fill(FolkTheme.warmGold.opacity(0.35))
+                .frame(width: 1, height: isCompactHeight ? 34 : 44)
 
-            Divider()
-                .overlay(FolkTheme.warmGold.opacity(0.32))
-
-            // 2. Ba nút thao tác chính: Đậy Nắp → Xáo Ngẫu Nhiên → Mở Nắp
-            VStack(spacing: isCompactHeight ? 7 : 9) {
-                dockActionButton(
+            // Cột phải: 3 nút thao tác chính xếp hàng ngang cân đối
+            HStack(spacing: isCompactWidth ? 7 : 11) {
+                horizontalActionButton(
                     title: "Đậy Nắp",
-                    subtitle: "Úp bát sứ lên đĩa",
                     icon: "tray.and.arrow.down.fill",
                     enabled: viewModel.phase.canCloseLid,
                     variant: viewModel.primaryGuidedAction == .close ? .primaryRed : .secondaryWood,
-                    compact: isCompactHeight
+                    compactHeight: isCompactHeight,
+                    compactWidth: isCompactWidth
                 ) {
                     viewModel.closeLid()
                 }
 
-                dockActionButton(
+                horizontalActionButton(
                     title: viewModel.phase == .shaking ? "Đang Xáo..." : "Xáo Ngẫu Nhiên",
-                    subtitle: viewModel.hasShakenSinceClose ? "Nhấn để xáo thêm lần nữa" : "Xóc đều 3 viên xúc xắc",
                     icon: "dice.fill",
                     enabled: viewModel.phase.canShake,
                     variant: viewModel.primaryGuidedAction == .shake ? .primaryRed : .secondaryWood,
-                    compact: isCompactHeight
+                    compactHeight: isCompactHeight,
+                    compactWidth: isCompactWidth
                 ) {
                     viewModel.shakeBowl()
                 }
 
-                dockActionButton(
+                horizontalActionButton(
                     title: "Mở Nắp",
-                    subtitle: "Khui bát xem kết quả",
                     icon: "sparkles",
                     enabled: viewModel.phase.canOpenLid,
                     variant: viewModel.primaryGuidedAction == .open ? .jadeAccent : .secondaryWood,
-                    compact: isCompactHeight
+                    compactHeight: isCompactHeight,
+                    compactWidth: isCompactWidth
                 ) {
                     viewModel.openLid()
                 }
             }
-
-            // 3. Dải lịch sử 3 lượt gần nhất (gọn gàng, tinh tế)
-            if !viewModel.history.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Lượt vừa mở")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(FolkTheme.warmGold.opacity(0.85))
-
-                    HStack(spacing: 5) {
-                        ForEach(viewModel.history.prefix(3)) { item in
-                            HStack(spacing: 3) {
-                                ForEach(0..<3, id: \.self) { idx in
-                                    Image(item.faces[idx].assetName)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 17, height: 17)
-                                        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
-                                }
-                            }
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 3.5)
-                            .background(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(item.tier.isCelebratory ? FolkTheme.lacquerRed.opacity(0.65) : Color.black.opacity(0.32))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                            .strokeBorder(
-                                                item.tier.isCelebratory ? FolkTheme.brightGold.opacity(0.75) : FolkTheme.warmGold.opacity(0.25),
-                                                lineWidth: 0.9
-                                            )
-                                    )
-                            )
-                        }
-                        Spacer(minLength: 0)
-                    }
-                }
-            }
         }
-        .padding(isCompactHeight ? 11 : 15)
+        .padding(.horizontal, isCompactWidth ? 10 : 16)
+        .padding(.vertical, isCompactHeight ? 8 : 11)
+        .frame(maxWidth: 960)
         .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(FolkTheme.darkWood.opacity(0.86))
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(FolkTheme.darkWood.opacity(0.88))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.8)
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.7)
                 )
-                .shadow(color: Color.black.opacity(0.50), radius: 16, y: 8)
+                .shadow(color: Color.black.opacity(0.50), radius: 14, y: 6)
         )
     }
 
-    private var resultPlaqueTitle: String {
-        switch viewModel.phase {
-        case .revealed:
-            return "Kết quả: \(viewModel.currentRoll.summaryLine)"
-        case .shaking:
-            return "Đang xáo ngẫu nhiên..."
-        case .closed, .shaken:
-            return "Bát đang úp kín"
-        case .openInitial:
-            return "6 Linh Vật Dân Gian"
-        }
-    }
+    private func historyStrip(isCompactHeight: Bool, isCompactWidth: Bool) -> some View {
+        let maxVisible = isCompactWidth ? 2 : 4
+        let iconSide: CGFloat = isCompactHeight ? 22 : 28
 
-    private func mascotResultTile(mascot: Mascot, count: Int, compact: Bool) -> some View {
-        let isHit = count > 0
-        let isMulti = count >= 2
+        return VStack(alignment: .leading, spacing: 3) {
+            Text("Lịch sử")
+                .font(.system(size: 10, weight: .bold, design: .serif))
+                .foregroundStyle(FolkTheme.warmGold.opacity(0.9))
 
-        return ZStack(alignment: .topTrailing) {
-            VStack(spacing: 2) {
-                Image(mascot.assetName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: compact ? 30 : 38, height: compact ? 30 : 38)
-                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                    .opacity(viewModel.phase == .revealed ? (isHit ? 1.0 : 0.42) : 0.88)
-
-                Text(mascot.displayName)
-                    .font(.system(size: compact ? 9.5 : 10.5, weight: .bold, design: .serif))
-                    .foregroundStyle(isHit ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.75))
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, compact ? 4 : 6)
-            .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(
-                        isMulti
-                            ? FolkTheme.lacquerRed.opacity(0.68)
-                            : (isHit ? FolkTheme.warmWood.opacity(0.78) : Color.black.opacity(0.28))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .strokeBorder(
-                                isMulti
-                                    ? FolkTheme.brightGold
-                                    : (isHit ? FolkTheme.warmGold.opacity(0.85) : FolkTheme.warmGold.opacity(0.22)),
-                                lineWidth: isMulti ? 1.7 : 1.0
-                            )
-                    )
-            )
-
-            if count > 0 {
-                Text("×\(count)")
-                    .font(.system(size: 9.5, weight: .black, design: .rounded))
-                    .foregroundStyle(isMulti ? FolkTheme.inkBrown : FolkTheme.parchment)
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 1.5)
-                    .background(
-                        Capsule()
-                            .fill(isMulti ? FolkTheme.brightGold : FolkTheme.lacquerRed)
-                    )
-                    .offset(x: 3, y: -3)
+            if viewModel.history.isEmpty {
+                Text("Chưa có lượt mở")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(FolkTheme.parchment.opacity(0.55))
+                    .frame(height: iconSide + 6)
+            } else {
+                HStack(spacing: 6) {
+                    ForEach(viewModel.history.prefix(maxVisible)) { item in
+                        HStack(spacing: 3) {
+                            ForEach(0..<3, id: \.self) { idx in
+                                Image(item.faces[idx].assetName)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: iconSide, height: iconSide)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                            .strokeBorder(FolkTheme.warmGold.opacity(0.55), lineWidth: 0.7)
+                                    )
+                            }
+                        }
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 3)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(item.tier.isCelebratory ? FolkTheme.lacquerRed.opacity(0.75) : Color.black.opacity(0.34))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .strokeBorder(
+                                            item.tier.isCelebratory ? FolkTheme.brightGold : FolkTheme.warmGold.opacity(0.28),
+                                            lineWidth: item.tier.isCelebratory ? 1.3 : 0.8
+                                        )
+                                )
+                        )
+                    }
+                }
             }
         }
-        .animation(.spring(response: 0.3, dampingFraction: 0.72), value: count)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func dockActionButton(
+    private func horizontalActionButton(
         title: String,
-        subtitle: String,
         icon: String,
         enabled: Bool,
         variant: FolkActionButtonStyle.Variant,
-        compact: Bool,
+        compactHeight: Bool,
+        compactWidth: Bool,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: compactWidth ? 5 : 7) {
                 Image(systemName: icon)
-                    .font(.system(size: compact ? 15 : 17, weight: .bold))
+                    .font(.system(size: compactHeight ? 13.5 : 16, weight: .bold))
                     .foregroundStyle(enabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.35))
-                    .frame(width: 24)
 
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(title)
-                        .font(.system(size: compact ? 13.5 : 15, weight: .bold, design: .serif))
-                        .foregroundStyle(enabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.45))
-                    if !compact {
-                        Text(subtitle)
-                            .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(enabled ? FolkTheme.parchment.opacity(0.82) : FolkTheme.parchment.opacity(0.35))
-                            .lineLimit(1)
-                    }
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(enabled ? FolkTheme.brightGold.opacity(0.8) : FolkTheme.parchment.opacity(0.22))
+                Text(title)
+                    .font(.system(size: compactHeight ? 12.5 : 14.5, weight: .bold, design: .serif))
+                    .foregroundStyle(enabled ? FolkTheme.brightGold : FolkTheme.parchment.opacity(0.45))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, compact ? 9 : 11)
+            .padding(.horizontal, compactWidth ? 10 : 16)
+            .padding(.vertical, compactHeight ? 10 : 13)
+            .frame(minWidth: compactWidth ? 96 : 132)
         }
         .disabled(!enabled)
-        .opacity(enabled ? 1.0 : 0.56)
+        .opacity(enabled ? 1.0 : 0.54)
         .buttonStyle(FolkActionButtonStyle(variant: variant))
     }
 }

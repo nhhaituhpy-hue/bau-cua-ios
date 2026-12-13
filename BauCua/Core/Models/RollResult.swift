@@ -118,8 +118,8 @@ struct RollResult: Identifiable, Equatable, Sendable {
     }
 
     static let defaultPlacements: [DiePlacement] = [
-        DiePlacement(normalizedOffsetX: -0.34, normalizedOffsetY: -0.22, rotationDegrees: -10),
-        DiePlacement(normalizedOffsetX: 0.34, normalizedOffsetY: -0.18, rotationDegrees: 12),
-        DiePlacement(normalizedOffsetX: 0.02, normalizedOffsetY: 0.34, rotationDegrees: -4)
+        DiePlacement(normalizedOffsetX: -0.45, normalizedOffsetY: -0.26, rotationDegrees: -8),
+        DiePlacement(normalizedOffsetX: 0.45, normalizedOffsetY: -0.24, rotationDegrees: 9),
+        DiePlacement(normalizedOffsetX: 0.0, normalizedOffsetY: 0.50, rotationDegrees: -4)
     ]
 }

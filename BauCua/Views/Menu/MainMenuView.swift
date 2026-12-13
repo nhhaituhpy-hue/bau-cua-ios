@@ -54,23 +54,17 @@ struct MainMenuView: View {
                     // Dải minh họa 6 linh vật tranh Đông Hồ thu nhỏ
                     HStack(spacing: isCompactHeight ? 6 : 8) {
                         ForEach(Mascot.allCases) { mascot in
-                            VStack(spacing: 3) {
-                                Image(mascot.assetName)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: isCompactHeight ? 34 : 42, height: isCompactHeight ? 34 : 42)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                            .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.4)
-                                    )
-                                    .shadow(color: Color.black.opacity(0.45), radius: 4, y: 2)
-
-                                Text(mascot.displayName)
-                                    .font(.system(size: isCompactHeight ? 9.5 : 10.5, weight: .bold, design: .serif))
-                                    .foregroundStyle(FolkTheme.parchment.opacity(0.92))
-                                    .shadow(color: Color.black.opacity(0.8), radius: 3, y: 1)
-                            }
+                            Image(mascot.assetName)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: isCompactHeight ? 36 : 46, height: isCompactHeight ? 36 : 46)
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                        .strokeBorder(FolkTheme.goldBorderGradient, lineWidth: 1.5)
+                                )
+                                .shadow(color: Color.black.opacity(0.45), radius: 4, y: 2)
+                                .accessibilityLabel(mascot.displayName)
                         }
                     }
                     .padding(.top, 4)
@@ -153,7 +147,7 @@ struct MainMenuView: View {
                                     .padding(.vertical, isCompactHeight ? 10 : 12)
                             }
                             .buttonStyle(FolkActionButtonStyle(variant: .secondaryWood))
-                            .accessibilityLabel(settings.musicEnabled ? "Tắt tiếng sáo diều" : "Bật tiếng sáo diều")
+                            .accessibilityLabel(settings.musicEnabled ? "Tắt tiếng gió & suối" : "Bật tiếng gió & suối")
                         }
 
                         // Ghi chú văn hóa dân gian thuần giải trí (an toàn gia đình 4+)
@@ -161,7 +155,7 @@ struct MainMenuView: View {
                             Image(systemName: "leaf.fill")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(FolkTheme.warmGold)
-                            Text("Sáo diều vi vu • Thuần giải trí dân gian • Không đặt cược")
+                            Text("Gió vi vu & suối róc rách • Thuần dân gian • Không đặt cược")
                                 .font(.system(size: 10.5, weight: .semibold))
                                 .foregroundStyle(FolkTheme.parchment.opacity(0.84))
                                 .lineLimit(1)

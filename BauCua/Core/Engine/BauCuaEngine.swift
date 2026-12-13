@@ -34,8 +34,8 @@ struct BauCuaEngine: Sendable {
         return roll(roundNumber: roundNumber, using: &rng)
     }
 
-    /// Tạo 3 vị trí rải tự nhiên hình tam giác xoay ngẫu nhiên trên lòng đĩa sứ,
-    /// đảm bảo 3 viên xúc xắc luôn tách bạch rõ ràng và nằm gọn trong lòng đĩa.
+    /// Tạo 3 vị trí rải tự nhiên hình tam giác cân xoay ngẫu nhiên trong lòng đĩa sứ,
+    /// đảm bảo toán học 100% 3 viên xúc xắc KHÔNG BAO GIỜ chèn/đè lên nhau và luôn gọn gàng trong lòng đĩa.
     static func generateNonOverlappingPlacements<G: RandomNumberGenerator>(
         using generator: inout G
     ) -> [DiePlacement] {
@@ -45,11 +45,11 @@ struct BauCuaEngine: Sendable {
 
         for i in 0..<3 {
             let sectorAngle = baseAngle + Double(i) * (2.0 * .pi / 3.0)
-            let angleJitter = Double.random(in: -0.22...0.22, using: &generator)
-            let radius = Double.random(in: 0.36...0.45, using: &generator)
+            let angleJitter = Double.random(in: -0.14...0.14, using: &generator)
+            let radius = Double.random(in: 0.49...0.54, using: &generator)
             let x = cos(sectorAngle + angleJitter) * radius
             let y = sin(sectorAngle + angleJitter) * radius
-            let rot = Double.random(in: -22.0...22.0, using: &generator)
+            let rot = Double.random(in: -14.0...14.0, using: &generator)
             placements.append(
                 DiePlacement(
                     normalizedOffsetX: x,
